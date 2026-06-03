@@ -1,10 +1,25 @@
 return {
   {
-    "github/copilot.vim",
+    "zbirenbaum/copilot.lua",
+    lazy = false,
     config = function()
-      vim.g.copilot_no_tab_map = true
-      vim.keymap.set("i", "<C-J>", 'copilot#Accept("\\<CR>")',
-        { expr = true, silent = true })
+      require("copilot").setup({
+        auth_provider_url = "https://github.com/",
+        suggestion = {
+          enabled = true,
+          auto_trigger = true,
+          -- <Tab> accept is handled by nvim-cmp smart mapping (see cmp.lua).
+          -- Alt keys work on both Linux and macOS without tmux conflicts.
+          keymap = {
+            accept        = false,    -- handled by cmp smart <Tab>
+            accept_word   = "<M-w>",  -- accept one word
+            next          = "<M-]>",  -- next suggestion  (Alt + ])
+            prev          = "<M-[>",  -- prev suggestion  (Alt + [)
+            dismiss       = "<C-x>",  -- dismiss ghost text
+          },
+        },
+        panel = { enabled = false },
+      })
     end,
   },
 }
